@@ -1,22 +1,6 @@
-<!--
-**rinneditor/rinneditor** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
-<!-- Snake Animation -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rinneditor/rinneditor/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/rinneditor/rinneditor/output/github-contribution-grid-snake.svg" />
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/rinneditor/rinneditor/output/github-contribution-grid-snake.svg" />
-</picture>
-<!-- Wave Footer -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=00A1D6&height=120&section=footer"/>
+<p align="center">
+  <img src="./image/merry.gif" width="100%" align="middle" alt="Merry — a cat watching the sunset over a pixel city" /><br />
+  <img src="./image/interests.gif" width="100%" align="middle" alt="Graphics Rendering · AI Agents · Games" /><br />
+  <img src="./image/spectrum.gif" width="100%" align="middle" alt="Pixel equalizer inspired by my last 52 weeks of GitHub activity" /><br />
+  <img src="./image/night-train.gif" width="100%" align="middle" alt="A train crosses the city under a crescent moon" />
+</p>
