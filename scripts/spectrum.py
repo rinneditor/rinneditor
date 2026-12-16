@@ -1,8 +1,9 @@
-"""Render the profile equalizer from the daily levels in profile-green.svg."""
+"""Render the profile equalizer from GitHub's contribution calendar."""
 
+import json
+import sys
 from math import cos, exp, pi, sin, sqrt
 from pathlib import Path
-from xml.etree import ElementTree
 
 from PIL import Image, ImageDraw
 
@@ -17,17 +18,15 @@ PALETTE = [
 RGB = [byte for color in PALETTE for byte in bytes.fromhex(color)]
 
 
-def weekly_activity(source):
-    # The 3D chart emits the top of each daily block in chronological order.
-    root = ElementTree.parse(source).getroot()
-    levels = [
-        int(name.removeprefix("cont-top-"))
-        for node in root.iter("{http://www.w3.org/2000/svg}rect")
-        for name in node.get("class", "").split()
-        if name.startswith("cont-top-")
-    ]
-    if not 364 <= len(levels) <= 371 or not all(0 <= n <= 4 for n in levels):
-        raise ValueError("Unexpected daily levels in the 3D contribution chart")
+def weekly_activity(calendar):
+    ranks = {name: rank for rank, name in enumerate((
+        "NONE", "FIRST_QUARTILE", "SECOND_QUARTILE",
+        "THIRD_QUARTILE", "FOURTH_QUARTILE",
+    ))}
+    levels = [ranks[day["contributionLevel"]]
+              for week in calendar["weeks"] for day in week["contributionDays"]]
+    if len(levels) < 7 * WEEKS:
+        raise ValueError("Incomplete contribution calendar")
     days = levels[-7 * WEEKS:]
     return [sum(days[i:i+7]) for i in range(0, len(days), 7)]
 
@@ -83,5 +82,5 @@ def render(weeks, output):
 
 
 if __name__ == "__main__":
-    scores = weekly_activity(ROOT / "profile-3d-contrib/profile-green.svg")
+    scores = weekly_activity(json.load(sys.stdin))
     render(scores, ROOT / "image/spectrum.gif")
